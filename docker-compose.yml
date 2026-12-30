@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      APP_ENV: production
+      MAX_UPLOAD_SIZE_MB: "100"
+    volumes:
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts
+    # Override RUN_DIR when serving a trained checkpoint locally:
+    # command: python -m scripts.serve --run artifacts/reports/<cnn-run> --data-dir data/stew
+    command: >
+      python -c "import os, uvicorn; from pathlib import Path; from backend.app.main import create_app;
+      run = os.environ.get('RUN_DIR', '');
+      assert run and Path(run).is_dir(), 'Set RUN_DIR to a valid artifacts/reports/stew-cnn-* directory';
+      uvicorn.run(create_app(Path('data/stew'), Path(run), None), host='0.0.0.0', port=8000)"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - backend

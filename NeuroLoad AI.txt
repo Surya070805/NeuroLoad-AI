@@ -1,0 +1,1042 @@
+
+# Role
+
+Act as a Senior AI/ML Engineer, Biomedical Signal Processing Engineer, Full-Stack Developer and AI Code Generation Specialist.
+
+Design, implement, test and document a complete, production-oriented application called **NeuroLoad AI**.
+
+Do not stop at generating a development plan or UI mockup. Implement the actual functional codebase.
+
+# 1. Project Context
+
+**Project Name:** NeuroLoad AI — Intelligent Cognitive Workload Estimation System
+
+**Project Description:** An end-to-end machine learning platform that processes EEG and optional physiological signals, estimates cognitive workload, evaluates model performance and visualizes cognitive load through an interactive monitoring dashboard.
+
+**Target Users:**
+- AI/ML researchers
+- Biomedical signal processing researchers
+- Aviation and aerospace training teams
+- Human performance researchers
+- Cognitive workload analysts
+
+**Business and Technical Importance:**
+
+Excessive cognitive workload can negatively affect human performance in demanding environments such as aviation, driving and industrial operations.
+
+The platform demonstrates how physiological signal processing, machine learning, deep learning and low-latency inference can support cognitive workload research.
+
+The application is a research prototype, not a clinically validated or safety-certified monitoring system.
+
+# 2. Development Constraints
+
+- Use entirely free and open-source technologies.
+- Do not require paid APIs or cloud subscriptions.
+- Support CPU-only execution.
+- Support optional GPU acceleration.
+- Ensure compatibility with Windows and Linux.
+- Support local and offline operation after dependency and dataset acquisition.
+- Prioritize a functional MVP that can be completed within 1–2 days.
+- Keep advanced features modular and independently extensible.
+- Never fabricate datasets, model performance, physiological measurements or benchmark results.
+- Clearly distinguish recorded data, live hardware data and simulated data.
+- Do not claim medical or aviation safety certification.
+
+# 3. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming | Python 3.11, TypeScript |
+| Signal processing | MNE-Python, SciPy |
+| Data processing | NumPy, pandas |
+| Classical ML | Scikit-learn |
+| Deep learning | PyTorch |
+| Physiological processing | NeuroKit2 |
+| Explainable AI | SHAP |
+| Backend | FastAPI, Pydantic |
+| Frontend | React, Vite, TypeScript |
+| UI styling | Tailwind CSS, Lucide icons |
+| Visualization | Plotly |
+| Database | DuckDB |
+| Data storage | CSV, Parquet, HDF5 |
+| Real-time communication | WebSockets |
+| Model optimization | ONNX, ONNX Runtime |
+| Experiment tracking | Local MLflow |
+| Testing | Pytest, Vitest |
+| Version control | Git, GitHub |
+| Deployment | Docker, Docker Compose |
+| CI/CD | GitHub Actions |
+
+Use compatible, stable library versions. Avoid deprecated APIs.
+
+# 4. Dataset Requirements
+
+Use the publicly available STEW — Simultaneous Task EEG Workload Dataset as the primary dataset.
+
+Implement a configurable dataset adapter that supports:
+
+- EEG recordings
+- Subject identifiers
+- Session identifiers
+- Sampling frequency
+- Channel names
+- Workload labels
+- Self-reported workload scores, where available
+- Recording timestamps, where available
+
+Verify the dataset documentation, licensing, actual file format and label definitions before implementing its loader.
+
+Do not assume that the STEW dataset contains ECG, PPG, EDA, IMU or NASA-TLX measurements.
+
+Implement separate optional adapters for future multimodal datasets.
+
+If the dataset cannot be automatically downloaded, provide exact manual download and placement instructions in the README.
+
+Provide a small deterministic synthetic dataset generator exclusively for development, integration testing and demonstration.
+
+Clearly label synthetic data throughout the application.
+
+# 5. Core Features
+
+## Feature 1: Dataset Management
+
+Implement:
+
+- Dataset upload
+- CSV, Parquet and HDF5 support
+- Dataset validation
+- Dataset metadata extraction
+- Subject and session identification
+- Missing-value detection
+- Duplicate detection
+- Signal quality assessment
+- Dataset statistics
+- Workload label distribution
+- Dataset preview
+
+Display informative validation errors for unsupported or malformed files.
+
+## Feature 2: EEG Signal Preprocessing
+
+Implement a configurable preprocessing pipeline using MNE-Python and SciPy.
+
+Include:
+
+- Bandpass filtering
+- Configurable notch filtering
+- EEG re-referencing
+- Signal normalization
+- Missing-channel detection
+- Artifact detection and flagging
+- Sliding-window segmentation
+- Configurable window duration and overlap
+- Signal quality scoring
+
+Use sensible configurable defaults:
+
+- Bandpass range: 1–45 Hz
+- Window duration: 4 seconds
+- Window overlap: 50%
+- Notch frequency: 50 Hz or 60 Hz, where appropriate
+
+Validate all filter settings against the recording sampling frequency and Nyquist limit.
+
+For real-time inference, use causal filtering or another explicitly documented streaming-compatible preprocessing approach.
+
+Never silently apply future-dependent filtering to real-time data.
+
+## Feature 3: Feature Engineering
+
+Extract EEG features from each valid signal window.
+
+Frequency-domain features:
+
+- Delta band power
+- Theta band power
+- Alpha band power
+- Beta band power
+- Gamma band power
+- Relative band power
+- Theta-to-alpha ratio
+- Beta-to-alpha ratio
+- Spectral entropy
+
+Time-domain features:
+
+- Mean
+- Standard deviation
+- Variance
+- RMS
+- Skewness
+- Kurtosis
+- Hjorth activity
+- Hjorth mobility
+- Hjorth complexity
+
+Use Welch's method or an appropriate spectral estimation technique.
+
+Handle numerical instability, zero denominators and missing channels.
+
+Save extracted features in Parquet format.
+
+## Feature 4: Classical Machine Learning
+
+Implement the following baseline models:
+
+1. Dummy classifier
+2. Logistic Regression
+3. Random Forest
+4. Support Vector Machine
+5. Histogram-based Gradient Boosting
+
+Use Scikit-learn pipelines to ensure that preprocessing transformations are fitted exclusively on training data.
+
+Support:
+
+- Configurable hyperparameters
+- Class imbalance handling
+- Hyperparameter tuning
+- Model serialization
+- Experiment comparison
+- Reproducible training
+
+Do not assume that any particular model will outperform the others.
+
+## Feature 5: Deep Learning
+
+Implement three PyTorch architectures:
+
+### A. 1D-CNN
+
+- Temporal convolution layers
+- Batch normalization
+- Activation functions
+- Pooling
+- Dropout
+- Classification output
+
+### B. EEGNet
+
+Implement an EEGNet-style architecture with:
+
+- Temporal convolution
+- Depthwise spatial convolution
+- Separable convolution
+- Regularization
+- Classification output
+
+### C. LSTM
+
+- Sequential EEG input
+- Configurable hidden dimensions
+- Configurable recurrent layers
+- Dropout
+- Classification head
+
+Implement:
+
+- Custom PyTorch Dataset
+- DataLoader
+- Training loop
+- Validation loop
+- Early stopping
+- Learning rate scheduling
+- Checkpoint management
+- CPU and GPU support
+- Reproducible random seeds
+- Training loss and validation loss tracking
+
+Prioritize the 1D-CNN and EEGNet implementations for the MVP.
+
+## Feature 6: Subject-Wise Validation and Leakage Prevention
+
+This is a critical project requirement.
+
+Implement:
+
+- GroupShuffleSplit
+- GroupKFold
+- StratifiedGroupKFold, where appropriate
+- Leave-One-Subject-Out validation
+- Independent held-out test evaluation
+
+Ensure:
+
+- No subject appears in both training and test datasets.
+- Overlapping windows from the same recording cannot cross dataset partitions.
+- Normalization parameters are fitted only on training data.
+- Feature selection is performed inside training folds.
+- Hyperparameter tuning does not use held-out test data.
+- Decision thresholds are selected using validation data only.
+
+Create automated tests that explicitly verify these conditions.
+
+Document why random window-level splitting can produce misleading EEG classification performance.
+
+## Feature 7: Model Evaluation
+
+Calculate and visualize:
+
+- Accuracy
+- Balanced accuracy
+- Precision
+- Recall
+- F1-score
+- Macro F1-score
+- ROC-AUC, where applicable
+- PR-AUC
+- Confusion matrix
+- ROC curve
+- Precision-recall curve
+- Subject-wise performance
+- Training and validation loss
+
+Report:
+
+- Mean cross-validation performance
+- Standard deviation across folds
+- Held-out test performance
+- Per-subject results
+- Model size
+- Inference latency
+- Peak memory usage
+
+Calculate confidence intervals using an appropriate subject-level bootstrap method when sufficient independent subjects are available.
+
+Do not present classification probabilities as statistical confidence intervals.
+
+All displayed metrics must originate from actual model evaluation.
+
+## Feature 8: Multimodal Physiological Signal Processing
+
+Create optional modules for:
+
+### ECG
+
+- R-peak detection
+- Heart rate
+- Heart rate variability
+- RMSSD
+- SDNN
+
+### PPG
+
+- Pulse rate
+- Pulse amplitude
+- Signal quality indicators
+
+### EDA
+
+- Tonic component
+- Phasic component
+- Skin conductance response features
+
+### Skin Temperature
+
+- Mean temperature
+- Temperature variation
+- Temporal trends
+
+### IMU
+
+- Motion magnitude
+- Acceleration statistics
+- Motion artifact indicators
+
+Use NeuroKit2 and SciPy where appropriate.
+
+Implement timestamp alignment and synchronized window extraction.
+
+Only calculate features when the signal duration, quality and sampling frequency are sufficient.
+
+Disable unavailable modalities rather than inventing measurements.
+
+## Feature 9: Multimodal Fusion
+
+Implement modular fusion architectures:
+
+- Early fusion
+- Late fusion
+- Attention-based fusion
+
+Support:
+
+- EEG feature branch
+- Peripheral physiological feature branch
+- Optional task-context branch
+- Missing-modality masks
+- Modality-specific preprocessing
+- Robustness evaluation
+
+The EEG-only pipeline must work independently.
+
+Multimodal models should only be trained and evaluated when compatible labelled multimodal data is available.
+
+Otherwise, provide clearly labelled synthetic integration tests without claiming real-world model performance.
+
+## Feature 10: Explainable AI
+
+Implement:
+
+- Random Forest feature importance
+- Permutation importance
+- SHAP explanations for supported classical models
+- EEG frequency-band importance
+- Channel importance visualization
+- Individual prediction explanations
+
+Display explanations as model associations, not causal medical interpretations.
+
+## Feature 11: Real-Time Inference
+
+Implement three operating modes:
+
+1. Recorded EEG replay
+2. Synthetic signal demonstration
+3. Optional live hardware streaming
+
+Use WebSockets for streaming updates.
+
+Implement:
+
+- Configurable streaming frequency
+- Rolling signal buffer
+- Window-based preprocessing
+- Feature extraction
+- Model inference
+- Prediction timestamps
+- Signal quality indicators
+- Prediction probabilities
+- Inference latency monitoring
+- Missing-channel handling
+
+Display workload categories supported by the trained dataset.
+
+For binary models, display low and high workload only.
+
+Do not invent a medium workload class unless supported by actual training labels.
+
+Provide an optional Lab Streaming Layer adapter for compatible EEG hardware.
+
+The application must work without physical hardware.
+
+## Feature 12: Edge AI Optimization
+
+Implement:
+
+- PyTorch model export to ONNX
+- ONNX Runtime inference
+- Optional INT8 quantization where supported
+- Model size comparison
+- Inference latency comparison
+- Prediction consistency checks
+- CPU benchmarking
+
+Provide deployment documentation for:
+
+- Standard desktop or laptop
+- Raspberry Pi
+- NVIDIA Jetson
+- Intel NUC
+
+TensorRT integration should be optional.
+
+Never claim performance on hardware that has not actually been tested.
+
+## Feature 13: Interactive Dashboard
+
+Create a professional, responsive research dashboard.
+
+Use a modern visual design inspired by scientific monitoring platforms and aerospace telemetry systems.
+
+Design a dark and light theme.
+
+### Page 1: Overview
+
+Display:
+
+- Dataset summary
+- Number of subjects
+- Number of EEG channels
+- Model status
+- Workload distribution
+- Recent experiments
+- Best-performing evaluated model
+- System status
+
+### Page 2: Signal Explorer
+
+Display:
+
+- Raw EEG waveform
+- Filtered EEG waveform
+- Channel selection
+- Time-range selection
+- Frequency spectrum
+- Band-power distribution
+- Artifact markers
+- Signal quality indicators
+
+### Page 3: Dataset and Preprocessing
+
+Display:
+
+- Dataset upload interface
+- Subject and session filters
+- Dataset metadata
+- Preprocessing configuration
+- Before-and-after signal comparisons
+- Windowing visualization
+- Dataset split summary
+
+### Page 4: Model Laboratory
+
+Provide:
+
+- Model selection
+- Hyperparameter configuration
+- Training controls
+- Training progress
+- Training and validation curves
+- Experiment history
+- Model comparison table
+
+### Page 5: Live Monitoring
+
+Display:
+
+- Streaming EEG signals
+- Current workload classification
+- Model prediction probability
+- Workload trajectory
+- Signal quality
+- Inference latency
+- Streaming source indicator
+- Start, pause and stop controls
+
+### Page 6: Explainable AI
+
+Display:
+
+- SHAP plots
+- Feature importance
+- Channel importance
+- Frequency-band contributions
+- Individual prediction explanations
+
+### Page 7: Deployment and Benchmarks
+
+Display:
+
+- Available model artifacts
+- ONNX export controls
+- Model size
+- Inference benchmark results
+- Quantization comparisons
+- Deployment instructions
+
+### Page 8: Session Analysis
+
+Display:
+
+- Recorded workload trajectories
+- Subject comparisons
+- Condition comparisons
+- Task-event overlays when actual event data exists
+- Exportable session reports
+
+# 6. System Architecture
+
+Implement the following architecture:
+
+```mermaid
+flowchart TD
+    A[EEG Dataset or Live Stream] --> B[Dataset Validation]
+    B --> C[Signal Preprocessing]
+    C --> D[Window Segmentation]
+    D --> E[Feature Extraction]
+    D --> F[Deep Learning Models]
+    E --> G[Classical ML Models]
+    H[Optional Physiological Signals] --> I[Peripheral Processing]
+    I --> J[Multimodal Fusion]
+    F --> J
+    G --> K[Model Evaluation]
+    F --> K
+    J --> K
+    K --> L[Model Registry]
+    L --> M[ONNX Optimization]
+    L --> N[Inference Engine]
+    M --> N
+    N --> O[FastAPI and WebSockets]
+    O --> P[React Dashboard]
+    O --> Q[DuckDB Storage]
+```
+
+Separate the frontend, backend, ML pipeline and storage layers.
+
+Ensure that model training runs outside the API request thread using a local worker or appropriate background execution mechanism.
+
+# 7. Project Folder Structure
+
+Use the following structure as a starting point:
+
+```text
+neuroload-ai/
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── dependencies.py
+│   │   ├── api/
+│   │   │   ├── datasets.py
+│   │   │   ├── preprocessing.py
+│   │   │   ├── training.py
+│   │   │   ├── evaluation.py
+│   │   │   ├── inference.py
+│   │   │   ├── explainability.py
+│   │   │   ├── deployment.py
+│   │   │   └── websocket.py
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── workers/
+│   │   └── database/
+│   ├── requirements.txt
+│   └── Dockerfile
+├── ml/
+│   ├── datasets/
+│   │   ├── base.py
+│   │   ├── stew_loader.py
+│   │   └── synthetic.py
+│   ├── preprocessing/
+│   │   ├── filters.py
+│   │   ├── artifacts.py
+│   │   ├── windowing.py
+│   │   └── pipeline.py
+│   ├── features/
+│   │   ├── temporal.py
+│   │   ├── spectral.py
+│   │   └── physiological.py
+│   ├── models/
+│   │   ├── classical.py
+│   │   ├── cnn.py
+│   │   ├── eegnet.py
+│   │   ├── lstm.py
+│   │   └── fusion.py
+│   ├── training/
+│   │   ├── trainer.py
+│   │   ├── validation.py
+│   │   └── tuning.py
+│   ├── evaluation/
+│   │   ├── metrics.py
+│   │   ├── robustness.py
+│   │   └── reporting.py
+│   ├── inference/
+│   │   ├── predictor.py
+│   │   ├── streaming.py
+│   │   └── buffer.py
+│   ├── explainability/
+│   └── deployment/
+│       ├── onnx_export.py
+│       ├── quantization.py
+│       └── benchmark.py
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── layouts/
+│   │   ├── types/
+│   │   └── App.tsx
+│   ├── package.json
+│   └── Dockerfile
+├── configs/
+│   ├── preprocessing.yaml
+│   ├── training.yaml
+│   └── inference.yaml
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── sample/
+├── artifacts/
+│   ├── models/
+│   ├── reports/
+│   └── benchmarks/
+├── notebooks/
+│   ├── 01_eda.ipynb
+│   ├── 02_preprocessing.ipynb
+│   ├── 03_baseline_models.ipynb
+│   └── 04_deep_learning.ipynb
+├── scripts/
+│   ├── prepare_dataset.py
+│   ├── train.py
+│   ├── evaluate.py
+│   ├── export_onnx.py
+│   └── benchmark.py
+├── tests/
+│   ├── unit/
+│   └── integration/
+├── docs/
+│   ├── architecture.md
+│   ├── dataset.md
+│   ├── model_card.md
+│   └── deployment.md
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .env.example
+├── .gitignore
+├── pyproject.toml
+├── docker-compose.yml
+├── LICENSE
+└── README.md
+```
+
+Adjust the structure where necessary to maintain simplicity and avoid unnecessary abstractions.
+
+# 8. API Requirements
+
+Implement documented REST endpoints:
+
+```text
+GET    /api/health
+POST   /api/datasets/upload
+GET    /api/datasets
+GET    /api/datasets/{id}
+POST   /api/preprocessing/run
+POST   /api/training/start
+GET    /api/training/{job_id}/status
+GET    /api/models
+GET    /api/models/{id}/metrics
+POST   /api/inference/predict
+POST   /api/explainability/predict
+POST   /api/deployment/export
+POST   /api/deployment/benchmark
+GET    /api/sessions
+GET    /api/sessions/{id}
+WS     /ws/stream
+```
+
+Use:
+
+- Pydantic request and response schemas
+- Type annotations
+- Structured error responses
+- Input validation
+- Configurable upload size limits
+- Safe file handling
+- Structured logging
+- OpenAPI documentation
+
+Do not expose arbitrary filesystem paths through API parameters.
+
+# 9. Configuration Management
+
+Create a `.env.example` file.
+
+```dotenv
+APP_NAME=NeuroLoad AI
+APP_ENV=development
+API_HOST=127.0.0.1
+API_PORT=8000
+DATA_DIR=./data
+ARTIFACT_DIR=./artifacts
+DATABASE_PATH=./data/neuroload.duckdb
+DEVICE=cpu
+RANDOM_SEED=42
+LOG_LEVEL=INFO
+MAX_UPLOAD_SIZE_MB=100
+```
+
+Create configurable YAML files for preprocessing, training and inference.
+
+Example:
+
+```yaml
+preprocessing:
+  bandpass_low_hz: 1.0
+  bandpass_high_hz: 45.0
+  notch_frequency_hz: 50
+  window_seconds: 4
+  overlap: 0.5
+
+training:
+  random_seed: 42
+  batch_size: 32
+  learning_rate: 0.001
+  epochs: 30
+  early_stopping_patience: 5
+  validation_strategy: grouped
+  device: cpu
+
+inference:
+  mode: replay
+  update_interval_ms: 1000
+  model_path: null
+```
+
+Validate configuration values before execution.
+
+Do not hard-code credentials, private information or machine-specific absolute paths.
+
+# 10. Testing Requirements
+
+Implement meaningful unit and integration tests.
+
+## Unit Tests
+
+Test:
+
+- Dataset loading
+- Invalid dataset rejection
+- Filter configuration validation
+- Signal windowing
+- Frequency-band extraction
+- Feature dimensions
+- Missing-channel handling
+- Model output dimensions
+- Evaluation metrics
+- Subject-wise dataset separation
+- Streaming buffer behavior
+- ONNX export and prediction consistency
+
+## Integration Tests
+
+Test:
+
+- Dataset ingestion to preprocessing
+- Preprocessing to feature extraction
+- Feature extraction to model training
+- Model training to evaluation
+- Model serialization and loading
+- Inference API
+- WebSocket streaming
+- Dashboard API integration
+
+Use deterministic synthetic signals for automated testing.
+
+Include a lightweight training smoke test that runs on CPU.
+
+# 11. Security and Privacy
+
+Implement:
+
+- Pseudonymized subject identifiers
+- Safe upload validation
+- Path traversal protection
+- Configurable CORS
+- Input sanitization
+- Restricted artifact access
+- Environment-based configuration
+- Local-first storage
+- Clear error handling
+
+Do not load untrusted serialized model files.
+
+Do not commit raw physiological datasets, credentials or personal information to GitHub.
+
+For public deployment, require authentication and appropriate access controls before exposing sensitive data.
+
+# 12. Performance Requirements
+
+Measure actual:
+
+- Preprocessing time
+- Feature extraction time
+- Model training time
+- Inference latency
+- Memory consumption
+- Model artifact size
+
+Optimize for CPU-based development.
+
+Use batch processing, caching and efficient data formats where appropriate.
+
+Treat real-time performance as a measurable engineering objective, not a guaranteed result.
+
+# 13. Documentation Requirements
+
+Create a comprehensive README containing:
+
+- Project overview
+- Problem statement
+- Research motivation
+- System architecture
+- Technology stack
+- Dataset acquisition instructions
+- Dataset limitations
+- Installation instructions
+- Windows setup instructions
+- Linux setup instructions
+- Docker setup
+- Model training commands
+- Evaluation commands
+- Dashboard usage
+- API documentation
+- Benchmarking instructions
+- Troubleshooting
+- Research limitations
+- Future improvements
+
+Create a model card documenting:
+
+- Training dataset
+- Model architecture
+- Validation strategy
+- Evaluation results
+- Intended use
+- Known limitations
+- Ethical considerations
+
+Generate an experiment report from actual training results.
+
+# 14. Development Workflow
+
+Implement the project in phases.
+
+## Phase 1 — Functional MVP
+
+Highest priority:
+
+- Dataset loader
+- EEG preprocessing
+- Window segmentation
+- Spectral feature extraction
+- Random Forest baseline
+- PyTorch 1D-CNN
+- Subject-wise validation
+- Evaluation metrics
+- FastAPI backend
+- Functional dashboard
+- Recorded EEG replay
+
+## Phase 2 — Advanced Machine Learning
+
+- EEGNet
+- LSTM
+- Hyperparameter tuning
+- SHAP explainability
+- Experiment tracking
+- Robustness testing
+
+## Phase 3 — Deployment
+
+- ONNX export
+- CPU benchmarking
+- Docker
+- GitHub Actions
+- Automated testing
+
+## Phase 4 — Multimodal Extension
+
+- ECG processing
+- PPG processing
+- EDA processing
+- IMU processing
+- Multimodal fusion
+- Optional live hardware integration
+
+Complete and test each phase before expanding the scope.
+
+Do not sacrifice working core functionality for additional features.
+
+# 15. Code Quality Requirements
+
+- Write modular, maintainable code.
+- Use meaningful function and variable names.
+- Add Python type annotations.
+- Use strict TypeScript configuration.
+- Add docstrings to public Python functions.
+- Follow PEP 8.
+- Use Ruff for Python linting.
+- Use ESLint for TypeScript.
+- Avoid duplicated logic.
+- Handle exceptions explicitly.
+- Use dependency injection where useful.
+- Maintain separation of concerns.
+- Keep files reasonably sized.
+- Avoid unnecessary design patterns.
+- Do not leave core features as TODO comments.
+
+# 16. CI/CD Requirements
+
+Create a GitHub Actions workflow that:
+
+1. Installs Python dependencies.
+2. Runs Python linting.
+3. Runs unit tests.
+4. Runs integration smoke tests.
+5. Installs frontend dependencies.
+6. Runs frontend linting.
+7. Runs frontend tests.
+8. Builds the frontend.
+9. Verifies Docker configuration.
+
+Do not require proprietary services or credentials for basic CI execution.
+
+# 17. Acceptance Criteria
+
+The project is considered complete when:
+
+- The application starts successfully using documented commands.
+- A supported EEG dataset can be loaded and validated.
+- EEG preprocessing and feature extraction work.
+- At least one classical ML model and one deep learning model can be trained.
+- Subject-wise validation prevents leakage.
+- Evaluation metrics are generated from actual predictions.
+- The dashboard displays actual processed data.
+- Recorded EEG replay produces model predictions.
+- Signal source and prediction limitations are clearly displayed.
+- At least one supported model can be exported to ONNX.
+- Automated critical-path tests pass.
+- Setup and usage are documented.
+- Unsupported advanced features are clearly identified rather than falsely presented as complete.
+
+# 18. Codex Execution Instructions
+
+Before implementation:
+
+1. Inspect the existing repository.
+2. Identify available dependencies and runtime environment.
+3. Create a concise implementation plan.
+4. Identify dataset access limitations.
+5. Resolve nonessential technical decisions using sensible defaults.
+
+During implementation:
+
+1. Create the actual files in the repository.
+2. Implement the core ML pipeline first.
+3. Run tests after each major module.
+4. Fix dependency, runtime and integration errors.
+5. Connect the frontend to actual backend endpoints.
+6. Verify that all primary dashboard controls work.
+7. Avoid hard-coded model metrics and fake backend responses.
+8. Preserve existing unrelated repository files.
+9. Continue until the functional MVP passes its acceptance criteria.
+
+If the environment prevents a particular feature from running, document the exact blocker and provide a reproducible command for the user.
+
+# 19. Final Output
+
+Provide:
+
+1. Complete project folder structure.
+2. All application source files.
+3. Configuration files.
+4. Dependency files.
+5. Unit and integration tests.
+6. Docker configuration.
+7. CI/CD workflow.
+8. Architecture documentation.
+9. Complete README.
+10. Model evaluation report based on actual execution.
+11. Final implementation summary.
+12. Exact commands required to run the project.
+13. List of completed, partially completed and unimplemented features.
+14. Actual test results and known limitations.
+
+When presenting code in the response, use fenced Markdown code blocks with appropriate language tags and identify the corresponding file path.
+
+Do not fabricate execution results.
+
+Begin implementation now. Prioritize a fully functional, reproducible EEG-based cognitive workload estimation MVP before implementing optional advanced modules.

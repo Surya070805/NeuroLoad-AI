@@ -1,0 +1,11 @@
+preprocessing:
+  bandpass_low_hz: 1.0
+  bandpass_high_hz: 45.0
+  notch_frequency_hz: 50
+  filter_mode: streaming
+  rereference_car: false
+  normalize: none
+  window_seconds: 4.0
+  overlap: 0.5
+  artifact_std_threshold: 5.0
+  artifact_max_abs: 500.0

@@ -1,0 +1,4 @@
+inference:
+  mode: replay
+  update_interval_ms: 2000
+  model_path: null
