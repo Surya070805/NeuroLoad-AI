@@ -175,7 +175,7 @@ Follow the spec's layout with minimal extra nesting:
 
 The local Windows MVP meets the 13 acceptance checks in [the brief](NeuroLoad%20AI.txt#17-acceptance-criteria). The checks cover startup, data loading and preprocessing, model training, subject separation, real metrics and dashboard data, replay, limitations, ONNX export, critical-path tests, setup documentation, and disclosure of remaining scope.
 
-The required roadmap (**Phases 1–3**) is **95% complete** (`9.5 / 10`). Nine workstreams are complete and one counts as half on the release checklist. Both Compose images built locally. A Linux container smoke test on Python 3.13.18 verified dependency consistency, Nginx configuration, API forwarding, six dashboard routes, and recorded EEG WebSocket replay. The hosted GitHub Actions run is pending. Optional Phase 4 foundations were tested with deterministic synthetic data.
+The tracked release checklist for **Phases 1–3** is **100% complete** (`10 / 10`). Both Compose images built locally. A Linux container smoke test on Python 3.13.18 verified dependency consistency, Nginx configuration, API forwarding, six dashboard routes, and recorded EEG WebSocket replay. The hosted backend, frontend, and Docker jobs passed on the public repository. Optional Phase 4 foundations were tested with deterministic synthetic data. Live sensors and edge devices remain unverified. [Hosted CI run](https://github.com/Surya070805/-NeuroLoad-AI/actions/runs/52676904168)
 
 | Workstream | Status |
 |---|---|
@@ -188,4 +188,4 @@ The required roadmap (**Phases 1–3**) is **95% complete** (`9.5 / 10`). Nine w
 | Full Signal Explorer, Dataset and Preprocessing, and Model Laboratory workflows | Complete (`/explorer`, `/datasets`, `/lab` + background training worker + dark/light theme) |
 | Edge benchmarking, quantization, and deployment interface | Complete (`ml/deployment/`, `scripts/benchmark.py`, `/deployment`; ONNX FP32 0.386 ms mean vs. PyTorch 4.929 ms; INT8 32.9 KB, -60.9% size) |
 | Docker, CI, and packaging | Complete. Docker and CI share Python 3.13 and `requirements-app.txt`. Compose forwards `RUN_DIR`, and the built Nginx image routes API, WebSocket, and dashboard requests. |
-| Release documentation and cross-platform verification | Partial. Local Windows tests and the Linux Compose smoke test passed. The hosted GitHub Actions run is pending. |
+| Release documentation and cross-platform verification | Complete for the supported release. Local Windows tests, the Linux Compose smoke test, and hosted GitHub Actions passed. |
