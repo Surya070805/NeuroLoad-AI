@@ -1,7 +1,7 @@
 """Read recorded STEW epochs and run the same CNN inference used in evaluation."""
 
-from hashlib import file_digest, sha256
 import json
+from hashlib import file_digest, sha256
 from pathlib import Path
 from time import perf_counter
 

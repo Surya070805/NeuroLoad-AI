@@ -2,7 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from threading import Lock
 from time import perf_counter
 from typing import Any
@@ -34,7 +34,7 @@ class TrainingJob:
     dataset_source: str
     status: str = "queued"
     progress: str = "Waiting for worker"
-    created_utc: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    created_utc: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
     completed_utc: str | None = None
     elapsed_seconds: float | None = None
     metrics: dict[str, Any] | None = None
@@ -224,7 +224,7 @@ class TrainingJobManager:
                 job_id,
                 status="completed",
                 progress="Finished",
-                completed_utc=datetime.now(timezone.utc).isoformat(),
+                completed_utc=datetime.now(UTC).isoformat(),
                 elapsed_seconds=round(perf_counter() - started, 3),
                 metrics=metrics,
             )
@@ -233,7 +233,7 @@ class TrainingJobManager:
                 job_id,
                 status="failed",
                 progress="Failed",
-                completed_utc=datetime.now(timezone.utc).isoformat(),
+                completed_utc=datetime.now(UTC).isoformat(),
                 elapsed_seconds=round(perf_counter() - started, 3),
                 error=str(error),
             )

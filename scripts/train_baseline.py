@@ -2,10 +2,10 @@
 
 import argparse
 import json
-from datetime import datetime, timezone
+import platform
+from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
-import platform
 from time import perf_counter
 
 import joblib
@@ -187,7 +187,7 @@ def main() -> None:
     split_bytes = args.split.read_bytes() if args.split else None
     split = json.loads(split_bytes) if split_bytes is not None else subject_split(labels, subjects)
     rows = partition_rows(labels, subjects, split)
-    run_id = datetime.now(timezone.utc).strftime("stew-baseline-%Y%m%dT%H%M%S%fZ")
+    run_id = datetime.now(UTC).strftime("stew-baseline-%Y%m%dT%H%M%S%fZ")
     output = args.output_dir / run_id
     output.mkdir(parents=True)
     if split_bytes is None:

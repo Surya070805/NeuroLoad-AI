@@ -33,10 +33,12 @@ Dynamic INT8 quantization matched FP32 class predictions (`0` disagreements, max
 
 ```bash
 docker compose config
-RUN_DIR=artifacts/reports/<stew-cnn-run> docker compose up --build
+RUN_DIR=artifacts/reports/stew-cnn-20261229T131059962311Z docker compose up --build
 ```
 
-The backend binds to `127.0.0.1:8000` and the frontend static build serves on `127.0.0.1:5173` (add a reverse proxy for production HTTPS and authentication before exposing beyond loopback).
+In PowerShell, set `$env:RUN_DIR = 'artifacts/reports/stew-cnn-20261229T131059962311Z'` before running `docker compose up --build`. Substitute your CNN run directory as needed. Compose forwards the project-relative path to the backend. The backend uses Python 3.13 and writes uploads to the mounted artifacts directory.
+
+Open the dashboard at `http://127.0.0.1:5173`. Nginx serves the frontend and forwards `/api/` and `/ws/` to the backend on the same origin. The direct backend port is available at `http://127.0.0.1:8000`. Both published ports bind to loopback.
 
 ## Edge Hardware Targets
 

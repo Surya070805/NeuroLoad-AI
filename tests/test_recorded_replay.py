@@ -1,15 +1,15 @@
 """Integration checks against a real STEW run selected by NEUROLOAD_TEST_RUN."""
 
 import csv
-from io import StringIO
 import json
 import os
+from io import StringIO
 from pathlib import Path
 
-from fastapi.testclient import TestClient
-from fastapi.websockets import WebSocketDisconnect
 import numpy as np
 import pytest
+from fastapi.testclient import TestClient
+from fastapi.websockets import WebSocketDisconnect
 
 from backend.app.main import create_app
 from backend.app.replay import RecordedReplay

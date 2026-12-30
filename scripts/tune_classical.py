@@ -1,8 +1,8 @@
 """Tune STEW classical models on development subjects and compare on the saved test split."""
 
 import argparse
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter
 
@@ -75,7 +75,7 @@ def main() -> None:
     subjects = epochs.subjects[development]
     folds, fold_manifest = development_folds(labels, subjects)
 
-    run_id = datetime.now(timezone.utc).strftime("stew-tuning-%Y%m%dT%H%M%S%fZ")
+    run_id = datetime.now(UTC).strftime("stew-tuning-%Y%m%dT%H%M%S%fZ")
     output = args.output_dir / run_id
     output.mkdir(parents=True)
     (output / "split.json").write_bytes(split_bytes)

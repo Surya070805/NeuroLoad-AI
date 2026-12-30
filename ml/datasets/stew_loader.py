@@ -1,9 +1,9 @@
 """Load the bundled MONSTER STEW export and verify its version."""
 
+import pickletools
 from dataclasses import dataclass
 from hashlib import file_digest, sha256
 from pathlib import Path
-import pickletools
 
 import numpy as np
 

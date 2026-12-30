@@ -1,9 +1,9 @@
 """Safe local storage and metadata registry for uploaded EEG recordings."""
 
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import re
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
@@ -86,7 +86,7 @@ class UploadRegistry:
             "source_format": recording.source_format,
             "filename": f"{dataset_id}{suffix}",
             "size_bytes": len(payload),
-            "uploaded_utc": datetime.now(timezone.utc).isoformat(),
+            "uploaded_utc": datetime.now(UTC).isoformat(),
             **recording.metadata,
         }
         index = self._read_index()

@@ -4,15 +4,15 @@ Supports incremental JSONL checkpointing and safe resume via ``--resume <run_dir
 """
 
 import argparse
-from datetime import datetime, timezone
+import json
+from datetime import UTC, datetime
 from hashlib import sha256
 from importlib.metadata import version
-import json
 from pathlib import Path
 from time import perf_counter
 
-from joblib import Parallel, delayed
 import numpy as np
+from joblib import Parallel, delayed
 from threadpoolctl import threadpool_limits
 
 from ml.datasets.stew_loader import FILE_HASHES, REVISION, load_stew
@@ -93,7 +93,7 @@ def main() -> None:
             flush=True,
         )
     else:
-        run_id = datetime.now(timezone.utc).strftime("stew-loso-%Y%m%dT%H%M%S%fZ")
+        run_id = datetime.now(UTC).strftime("stew-loso-%Y%m%dT%H%M%S%fZ")
         output = args.output_dir / run_id
         output.mkdir(parents=True)
         (output / "split.json").write_bytes(split_bytes)

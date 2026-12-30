@@ -1,9 +1,9 @@
 """Compute Random Forest importance from a saved run's held-out STEW subjects."""
 
 import argparse
+import json
 from hashlib import sha256
 from io import BytesIO
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -24,6 +24,7 @@ from ml.explainability.forest_importance import (
 from ml.features.epoch_features import FEATURE_NAMES, epoch_features
 from ml.training.validation import SEED, partition_rows
 from scripts.train_baseline import write_json
+
 
 def main() -> None:
     """Reproduce the baseline score, measure importance and write the report."""

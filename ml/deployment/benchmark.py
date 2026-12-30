@@ -1,10 +1,10 @@
 """Real CPU latency, throughput, memory, and artifact size benchmarking."""
 
+import platform
+import tracemalloc
 from collections.abc import Callable
 from pathlib import Path
-import platform
 from time import perf_counter
-import tracemalloc
 from typing import Any
 
 import numpy as np

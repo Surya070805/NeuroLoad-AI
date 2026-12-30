@@ -1,8 +1,8 @@
 """Benchmark PyTorch CPU, ONNX FP32, and optional dynamic INT8 ONNX models."""
 
 import argparse
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -61,7 +61,7 @@ def run_benchmark(
             except Exception as error:
                 quantization_summary = {"status": "unavailable", "reason": str(error)}
 
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     payload = {
         "benchmark_id": f"bench-{timestamp}",
         "run": run_directory.name,

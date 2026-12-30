@@ -1,8 +1,8 @@
 """Train CPU neural models on the exact saved STEW baseline split."""
 
 import argparse
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter
 
@@ -193,7 +193,7 @@ def main() -> None:
     epochs = load_stew(args.data_dir)
     rows = partition_rows(epochs.labels, epochs.subjects, split)
     prefix = "stew-cnn" if selected == ["1d_cnn"] else "stew-neural"
-    run_id = datetime.now(timezone.utc).strftime(f"{prefix}-%Y%m%dT%H%M%S%fZ")
+    run_id = datetime.now(UTC).strftime(f"{prefix}-%Y%m%dT%H%M%S%fZ")
     output = args.output_dir / run_id
     output.mkdir(parents=True)
     (output / "split.json").write_bytes(split_bytes)

@@ -195,8 +195,8 @@ Dynamic INT8 quantization matched FP32 predictions (`0` disagreements, max abs d
 ## Docker, CI, and documentation
 
 - Validate Compose config: `docker compose config`
-- Run with containers: set `RUN_DIR=artifacts/reports/<stew-cnn-run>` and run `docker compose up --build` (binds to `127.0.0.1:8000` and `127.0.0.1:5173`).
-- GitHub Actions CI: `.github/workflows/ci.yml` (Python lint, pytest, frontend build, Docker Compose validation).
+- Run with containers from the project root. Set `RUN_DIR` in your shell or Compose `.env` to a project-relative CNN run, such as `artifacts/reports/stew-cnn-20261229T131059962311Z`, then run `docker compose up --build`. Open [the container dashboard](http://127.0.0.1:5173/).
+- Docker and GitHub Actions use Python 3.13 and the same pinned application requirements. CI lints and tests the application, builds both images, and checks the Nginx configuration.
 - Additional docs: [architecture.md](docs/architecture.md), [dataset.md](docs/dataset.md), [model_card.md](docs/model_card.md), and [deployment.md](docs/deployment.md).
 
 ## Run the regression tests

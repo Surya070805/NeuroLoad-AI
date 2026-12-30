@@ -53,7 +53,6 @@ def extract_temporal_features(windows: np.ndarray) -> np.ndarray:
 
     # Avoid warnings and NaNs on constant channels.
     centered = data - mean[..., None]
-    safe_std = np.where(std > eps, std, 1.0)
     skewness = np.where(std > eps, skew(centered, axis=-1, bias=True), 0.0)
     kurt = np.where(std > eps, kurtosis(centered, axis=-1, bias=True), 0.0)
     skewness = np.nan_to_num(skewness, nan=0.0, posinf=0.0, neginf=0.0)

@@ -1,12 +1,12 @@
 """Integration tests for new API endpoints and CPU deployment benchmarks."""
 
 import os
-from pathlib import Path
 import time
+from pathlib import Path
 
-from fastapi.testclient import TestClient
 import pandas as pd
 import pytest
+from fastapi.testclient import TestClient
 
 from backend.app.main import create_app
 from ml.datasets.synthetic import generate_synthetic_continuous

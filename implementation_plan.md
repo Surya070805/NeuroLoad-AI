@@ -26,7 +26,7 @@ The local Hugging Face cache identifies [monster-monash/STEW at revision 923edf6
 ### Local Runtime
 | Component | Status | Action |
 |---|---|---|
-| Python | `3.13.5` (no 3.11 installed) | Keep code Python 3.11+ compatible; install/test dependencies on 3.13 (note any wheel constraints for `shap`/`mne`/`neurokit2`). |
+| Python | `3.13.5` verified locally | Docker and CI target Python 3.13. Several pinned dependencies require Python 3.12 or later. |
 | Node / npm / Git | `v24.18.0` / `11.16.0` / `2.46.1` | Ready for React + Vite + TypeScript frontend and GitHub Actions. |
 | Compute | `torch 2.14.0+cpu` (`cuda: False`) | Design all MVP training, feature extraction, and benchmarking for fast CPU execution. |
 | CPU baseline packages | NumPy, SciPy, scikit-learn, joblib, threadpoolctl | Verified imports and a full training run on Windows. Versions are pinned in `requirements-baseline.txt`. |
@@ -106,7 +106,7 @@ Follow the spec's layout with minimal extra nesting:
 
 **Phase 1A · CPU baseline and subject-wise evaluation**
 
-- Use Python 3.13.5 for the first verified local run and pin the minimal CPU dependencies. Keep Python 3.11 and Linux verification as explicit release checks.
+- Use Python 3.13.5 for the first verified local run and pin the minimal CPU dependencies. Keep Linux verification on Python 3.13 as a release check.
 - Read the bundled EEG and targets with pickle disabled, memory-map the signal, validate the row-aligned subject IDs, and document provenance and limitations.
 - Save the seeded three-way subject split and its grouped training folds before fitting. Provide a flag to reuse the saved split. Verify disjointness and class coverage for every partition and fold.
 - Apply the same per-epoch causal preprocessing and Welch features across partitions. Compare a majority DummyClassifier and a scaled Logistic Regression. Fit the scaler inside each training fold.
@@ -175,7 +175,7 @@ Follow the spec's layout with minimal extra nesting:
 
 The local Windows MVP meets the 13 acceptance checks in [the brief](NeuroLoad%20AI.txt#17-acceptance-criteria). The checks cover startup, data loading and preprocessing, model training, subject separation, real metrics and dashboard data, replay, limitations, ONNX export, critical-path tests, setup documentation, and disclosure of remaining scope.
 
-The required roadmap (**Phases 1–3**) is **95% complete** (`9.5 / 10`), and **optional Phase 4 code foundations** (`physiological.py`, `fusion.py`, `lsl_adapter.py`, tested on deterministic synthetic data) are now implemented as well. Only live Linux/Python 3.11 CI execution on GitHub and a local `docker compose build` (once Docker Desktop is started) remain external checks.
+The required roadmap (**Phases 1–3**) is **95% complete** (`9.5 / 10`). Nine workstreams are complete and one counts as half on the release checklist. Both Compose images built locally. A Linux container smoke test on Python 3.13.18 verified dependency consistency, Nginx configuration, API forwarding, six dashboard routes, and recorded EEG WebSocket replay. The hosted GitHub Actions run is pending. Optional Phase 4 foundations were tested with deterministic synthetic data.
 
 | Workstream | Status |
 |---|---|
@@ -187,5 +187,5 @@ The required roadmap (**Phases 1–3**) is **95% complete** (`9.5 / 10`), and **
 | Continuous-recording uploads, adapters, and configurable windowing | Complete (`ml/datasets/continuous.py`, `ml/preprocessing/continuous.py`, `ml/features/temporal.py`, `backend/app/uploads.py`) |
 | Full Signal Explorer, Dataset and Preprocessing, and Model Laboratory workflows | Complete (`/explorer`, `/datasets`, `/lab` + background training worker + dark/light theme) |
 | Edge benchmarking, quantization, and deployment interface | Complete (`ml/deployment/`, `scripts/benchmark.py`, `/deployment`; ONNX FP32 0.386 ms mean vs. PyTorch 4.929 ms; INT8 32.9 KB, -60.9% size) |
-| Docker, CI, and packaging | Complete (`backend/Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`, `pyproject.toml`, `configs/*.yaml`, `.env.example`) |
-| Release documentation and cross-platform verification | Complete for docs (`docs/architecture.md`, `dataset.md`, `model_card.md`, `deployment.md`, `README.md`); Linux/Python 3.11 CI execution pending GitHub push |
+| Docker, CI, and packaging | Complete. Docker and CI share Python 3.13 and `requirements-app.txt`. Compose forwards `RUN_DIR`, and the built Nginx image routes API, WebSocket, and dashboard requests. |
+| Release documentation and cross-platform verification | Partial. Local Windows tests and the Linux Compose smoke test passed. The hosted GitHub Actions run is pending. |

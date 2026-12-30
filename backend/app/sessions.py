@@ -2,8 +2,8 @@
 
 import csv
 import json
-from io import StringIO
 from hashlib import sha256
+from io import StringIO
 from pathlib import Path
 
 import numpy as np

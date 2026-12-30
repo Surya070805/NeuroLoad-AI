@@ -1,6 +1,7 @@
 """Safe artifact discovery, ONNX export, and CPU benchmark helpers for the API."""
 
 import json
+from datetime import UTC
 from pathlib import Path
 from typing import Any
 
@@ -12,8 +13,8 @@ from ml.deployment.benchmark import (
     system_info,
 )
 from ml.deployment.quantization import quantize_onnx_dynamic
-from scripts.export_onnx import INPUT, OUTPUT, OPSET, CNNProbabilities
 from ml.models.cnn import load_checkpoint as load_cnn
+from scripts.export_onnx import INPUT, OPSET, OUTPUT, CNNProbabilities
 from scripts.train_baseline import write_json
 
 
@@ -81,8 +82,8 @@ def run_api_benchmark(
             except Exception as error:
                 quantization = {"status": "unavailable", "reason": str(error)}
 
-    from datetime import datetime, timezone
-    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    from datetime import datetime
+    ts = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     payload = {
         "benchmark_id": f"bench-{ts}",
         "run": run_directory.name,

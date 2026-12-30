@@ -1,20 +1,20 @@
 """Local FastAPI endpoints, recorded WebSocket playback, and dashboard."""
 
 import asyncio
-from contextlib import asynccontextmanager
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Literal
 
+import numpy as np
+import torch
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.websockets import WebSocketState
-import numpy as np
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 from starlette.staticfiles import StaticFiles
-import torch
 
 from backend.app.deployment import (
     export_active_cnn_onnx,
@@ -248,7 +248,7 @@ def create_app(
 
     @app.post("/api/datasets/upload")
     async def upload_dataset(
-        file: UploadFile = File(...),
+        file: Annotated[UploadFile, File(...)],
         sampling_hz: float | None = Form(default=None),
     ) -> dict:
         if sampling_hz is not None and (sampling_hz <= 0 or sampling_hz > 10000):
@@ -442,7 +442,9 @@ def create_app(
             raise HTTPException(500, f"ONNX export failed: {error}") from error
 
     @app.post("/api/deployment/benchmark")
-    async def deployment_benchmark(req: BenchmarkRequest = BenchmarkRequest()) -> dict:
+    async def deployment_benchmark(req: BenchmarkRequest | None = None) -> dict:
+        if req is None:
+            req = BenchmarkRequest()
         try:
             return await run_in_threadpool(
                 run_api_benchmark,
